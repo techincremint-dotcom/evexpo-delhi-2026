@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Book your stall – 24th EVEXPO Delhi 2026</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f6f8;color:#1c2733}
+.wrap{max-width:480px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:16px;border-top:6px solid #d62828;padding:24px 22px;box-shadow:0 4px 18px rgba(0,0,0,.07)}
+.pill{display:inline-block;background:#fdecec;color:#b01e1e;font-size:12px;font-weight:bold;padding:4px 10px;border-radius:20px}
+h1{font-size:22px;line-height:1.25;margin:12px 0 4px}.sub{color:#52606d;font-size:14px;margin:0 0 18px}
+.me{background:#f0faf3;border:1px solid #bfe5c9;border-radius:12px;padding:14px;font-size:15px;line-height:1.5}
+.me b{font-size:16px}.me small{color:#52606d}
+.edit{display:none}.edit.show{display:block}
+input[type=text],input[type=tel],input[type=email]{width:100%;padding:13px 12px;margin-top:8px;border:1.5px solid #d5dbe1;border-radius:9px;font-size:16px}
+.lnk{color:#b01e1e;font-size:13px;text-decoration:underline;cursor:pointer;display:inline-block;margin-top:8px}
+.q{font-size:14px;font-weight:bold;margin:20px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{margin:0}
+.chips input{display:none}.chips span{display:block;padding:11px 16px;border:1.5px solid #d5dbe1;border-radius:24px;font-size:15px;cursor:pointer}
+.chips input:checked+span{background:#d62828;border-color:#d62828;color:#fff}
+button{width:100%;margin-top:22px;background:#d62828;color:#fff;border:0;border-radius:12px;padding:16px;font-size:17px;font-weight:bold}
+.fine{font-size:11.5px;color:#7b8794;text-align:center;margin-top:12px;line-height:1.4}
+.ok{display:none;text-align:center;padding:18px 4px}.ok h2{color:#1b7f3b;margin:6px 0}
+</style></head><body><div class="wrap"><div class="card">
+<form id="f">
+<span class="pill">23–25 Dec 2026 · Bharat Mandapam, New Delhi</span>
+<h1 id="h">Book your stall at the 24th EVEXPO Delhi</h1>
+<p class="sub">One tap and our team will call you with the best available stalls.</p>
+<div class="me" id="me"><b id="m1"></b><br><span id="m2"></span><br><small id="m3"></small><br><span class="lnk" id="ed">Not correct? Edit details</span></div>
+<div class="edit" id="edit">
+<input type="text" id="company" placeholder="Company name">
+<input type="text" id="name" placeholder="Your name">
+<input type="tel" id="phone" placeholder="Mobile / WhatsApp">
+<input type="email" id="email" placeholder="Email"></div>
+<div class="q">Stall size you are looking at</div>
+<div class="chips">
+<label><input type="radio" name="size" value="Less than 100 sqm"><span>Less than 100 sqm</span></label>
+<label><input type="radio" name="size" value="100 sqm or more" checked><span>100 sqm or more</span></label></div>
+<button id="b" type="submit">Yes, contact me →</button>
+<div class="fine">Free to submit, no payment here. By submitting you agree to be contacted by the EVEXPO team on phone, WhatsApp and email.</div>
+</form>
+<div class="ok" id="done"><div style="font-size:42px">✅</div><h2>Thank you!</h2><p>We have received your enquiry.<br>Our team will contact you very soon.</p></div>
+</div></div>
+<script>
+var API="https://isyznyadxkhyrrtdqnwa.supabase.co/functions/v1/evexpo",Q=new URLSearchParams(location.search),T=(Q.get("c")||"").slice(0,32),D={company:"",name:"",phone:"",email:""};
+if(Q.get("unsub")){document.body.innerHTML='<div style="font-family:Arial;padding:36px;max-width:480px;margin:auto"><h2>Unsubscribed</h2><p>You will not receive further emails from EVEXPO. Thank you.</p></div>'}
+function $(i){return document.getElementById(i)}
+function paint(){ $("m1").textContent=D.company||"Your company";$("m2").textContent=(D.name?D.name+" · ":"")+(D.phone||"");$("m3").textContent=D.email||"";
+ ["company","name","phone","email"].forEach(function(k){$(k).value=D[k]||""});
+ if(!D.company||!D.phone){$("me").style.display="none";$("edit").className="edit show"}
+ if(D.name)$("h").textContent="Hi "+D.name.split(" ")[0]+", book your stall at the 24th EVEXPO Delhi"}
+$("ed").onclick=function(){$("edit").className="edit show";$("me").style.display="none"};
+paint();
+if(T){fetch(API+"?a=prefill&c="+encodeURIComponent(T)).then(function(r){return r.json()}).then(function(d){if(d&&d.company){D=d;paint()}}).catch(function(){})}
+$("f").onsubmit=function(e){e.preventDefault();var b=$("b");b.disabled=true;b.textContent="Sending…";
+ var p={token:T,company:$("company").value,name:$("name").value,phone:$("phone").value,email:$("email").value,size:document.querySelector("input[name=size]:checked").value};
+ var fin=function(){$("f").style.display="none";$("done").style.display="block"};
+ fetch(API+"?a=submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)}).then(function(r){if(!r.ok)throw 0;fin()}).catch(function(){b.disabled=false;b.textContent="Try again"})};
+</script></body></html>
