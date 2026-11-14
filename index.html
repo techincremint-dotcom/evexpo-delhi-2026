@@ -49,7 +49,7 @@ function paint(){ $("m1").textContent=D.company||"Your company";$("m2").textCont
  if(D.name)$("h").textContent="Hi "+D.name.split(" ")[0]+", book your stall at the 24th EVEXPO Delhi"}
 $("ed").onclick=function(){$("edit").className="edit show";$("me").style.display="none"};
 paint();
-if(T){fetch(API+"?a=prefill&c="+encodeURIComponent(T)).then(function(r){return r.json()}).then(function(d){if(d&&d.company){D=d;paint()}}).catch(function(){})}
+if(T){fetch(API+"?a=prefill&c="+encodeURIComponent(T)+(Q.get("r")?"&nolog=1":"")).then(function(r){return r.json()}).then(function(d){if(d&&d.company){D=d;paint()}}).catch(function(){})}
 $("f").onsubmit=function(e){e.preventDefault();var b=$("b");b.disabled=true;b.textContent="Sending…";
  var p={token:T,company:$("company").value,name:$("name").value,phone:$("phone").value,email:$("email").value,size:document.querySelector("input[name=size]:checked").value};
  var fin=function(){$("f").style.display="none";$("done").style.display="block"};
